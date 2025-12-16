@@ -25,7 +25,7 @@
 <body>
 <h2>字段规则约定</h2>
 <h3>树形数据格式</h3>
-<pre><code>const treeData = [
+<pre><code class="language-js">const treeData = [
   {
     title: '0-0',
     key: '0-0',
@@ -68,49 +68,84 @@
     key: '0-2',
   },
 ];
+</code></pre>
+<h3>判断是否、禁用启用等布尔规则</h3>
+<p>0 表示 否（false）</p>
+<p>1 表示 是（true）</p>
+<h3>级联选择数据（省 / 市 / 区）提交数据格式</h3>
+<pre><code>{
+  servlcelloveragehreas:[
+    ['120000','120001','120101'],
+    ['120000','120001','120101'],
+    ['120000','120001','120101'],
+  ]
+}
+</code></pre>
+<h3>级联选择数据（单选提交数据格式）</h3>
+<pre><code>{
+  parentRoot:"bak123,462edc45dc364c138c696cbb3ca91b12,a4e158cc9f164af786e5d0acfc3bf3b7"
+}
 
 </code></pre>
-<h3>判断是否、禁用启用、等一切是否判断规定</h3>
-<p>0为否(false),1为是(true)</p>
-<h3>表格展示枚举信息</h3>
-<p>需返回两个字段</p>
-<p><strong>1.枚举当前key值(用来搜索时使用)</strong></p>
-<p><strong>2.枚举当前映射的val值(用来渲染表格时使用)</strong></p>
-<h3>级联选择数据(省市区)</h3>
-<pre><code>const options: Option[] = [
+<h3>级联选择数据（多选提交数据格式）</h3>
+<h4>半选状态不提交父级id 全选时会提交整体的id</h4>
+<pre><code>[
   {
-    value: 'zhejiang',
-    label: 'Zhejiang',
-    children: [
-      {
-        value: 'hangzhou',
-        label: 'Hangzhou',
-        children: [
-          {
-            value: 'xihu',
-            label: 'West Lake',
-          },
-        ],
-      },
-    ],
+    "categoryNo": "010101",
+    "categoryName": "餐包系列",
+    "parentNo": ""
   },
   {
-    value: 'jiangsu',
-    label: 'Jiangsu',
-    children: [
-      {
-        value: 'nanjing',
-        label: 'Nanjing',
-        children: [
-          {
-            value: 'zhonghuamen',
-            label: 'Zhong Hua Men',
-          },
-        ],
-      },
-    ],
+    "categoryNo": "010103",
+    "categoryName": "甜面包系列",
+    "parentNo": ""
   },
-];
+  {
+    "categoryNo": "010104",
+    "categoryName": "丹麦系列",
+    "parentNo": ""
+  },
+  {
+    "categoryNo": "010105",
+    "categoryName": "欧包系列",
+    "parentNo": ""
+  },
+  {
+    "categoryNo": "010106",
+    "categoryName": "调理面包",
+    "parentNo": ""
+  },
+  {
+    "categoryNo": "010102",
+    "categoryName": "吐司系列",
+    "parentNo": ""
+  },
+  {
+    "categoryNo": "0101",
+    "categoryName": "现烤面包",
+    "parentNo": ""
+  },
+  {
+    "categoryNo": "01",
+    "categoryName": "面包类",
+    "parentNo": ""
+  },
+  {
+    "categoryNo": "0102",
+    "categoryName": "包装面包",
+    "parentNo": "01"
+  },
+  {
+    "categoryNo": "010201",
+    "categoryName": "袋装吐司",
+    "parentNo": "0102"
+  },
+  {
+    "categoryNo": "010202",
+    "categoryName": "预包装餐包",
+    "parentNo": "0102"
+  }
+]
 </code></pre>
 
 </body>
